@@ -490,11 +490,17 @@
 			#address-cells = <1>;
 			#size-cells = <0>;
 
-			es8316: es8316@11 {
+			/*es8316: es8316@11 {
 				#sound-dai-cells = <0>;
 				compatible = "everest,es8316";
 				reg = <0x11>;
-			};
+			};*/
+			alc5621: alc5621@1a {
+                compatible = "realtek,alc5623";
+                reg = <0x1a>;
+                #sound-dai-cells = <0>;
+                alc56xx-id = <0x21>;
+            };
 		};
 
 		i2c_1: i2c@c00a5000 {
@@ -667,13 +673,15 @@
 
 	simple_card: sound {
 		compatible = "nexell,simple-audio-card";
-		simple-audio-card,name = "nanopi3-audio";
+		simple-audio-card,name = "nanopi3-gec6818-audio";
 		simple-audio-card,mclk-fs = <256>;
 		simple-audio-card,widgets =
 			"Headphone", "Out Jack";
 		simple-audio-card,routing =
-			"Out Jack", "HPOL",
-			"Out Jack", "HPOR";
+            "Out Jack", "HPL",
+			"Out Jack", "HPR";
+			/*"Out Jack", "HPOL",
+			"Out Jack", "HPOR";*/
 		status = "okay";
 
 		simple-audio-card,dai-link@0 {
@@ -683,7 +691,8 @@
 			};
 
 			codec {
-				sound-dai = <&es8316>;
+				/*sound-dai = <&es8316>;*/
+                sound-dai = <&alc5621>;
 			};
 		};
 
